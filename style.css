@@ -1,0 +1,190 @@
+:root{
+  --navy:#0B2A5B;
+  --navy-d:#071C3F;
+  --blue:#1F4E9C;
+  --blue-l:#E8EEF8;
+  --gray:#5B6577;
+  --gray-l:#F3F5F9;
+  --line:#D8DEEA;
+  --white:#fff;
+  --ok:#1E7A55;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:min(1.25vw,2.15vh);}
+@media (max-width:820px){html{font-size:max(2.6vw,13px)}}
+body{
+  font-family:"Sarabun","Noto Sans Thai","Tahoma",sans-serif;
+  color:var(--navy-d);background:var(--white);
+  height:100vh;height:100dvh;overflow:hidden;
+  line-height:1.4;-webkit-font-smoothing:antialiased;
+}
+button{font:inherit;cursor:pointer}
+
+/* ---------- สไลด์ ---------- */
+#deck{position:fixed;inset:0}
+.slide{
+  position:absolute;inset:0;display:flex;align-items:safe center;justify-content:center;overflow-y:auto;
+  padding:5rem 4rem 4.2rem;background:var(--white);
+  opacity:0;visibility:hidden;transform:translateX(2rem);
+  transition:opacity .45s ease,transform .45s ease,visibility 0s .45s;
+}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease}
+.slide.before{transform:translateX(-2rem)}
+.wrap{width:100%;max-width:62rem}
+
+.eyebrow{font-size:1rem;font-weight:700;letter-spacing:.04em;color:var(--blue);margin-bottom:.4rem}
+.title{font-size:2.6rem;font-weight:800;color:var(--navy);line-height:1.2;margin-bottom:.9rem}
+.title::after{content:"";display:block;width:4rem;height:.25rem;background:var(--blue);margin-top:.7rem;border-radius:2px}
+.lead{font-size:1.25rem;color:var(--gray);margin-bottom:1.3rem}
+
+/* ---------- แถบหัว ---------- */
+.brand{
+  position:fixed;top:0;left:0;right:0;z-index:20;height:3.6rem;
+  display:flex;align-items:center;gap:.8rem;padding:0 2rem;
+  background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);
+  font-size:.95rem;font-weight:600;color:var(--gray);
+  transition:opacity .3s;
+}
+.brand.hide{opacity:0;pointer-events:none}
+.logo{object-fit:contain;display:block}
+.logo-sm{height:2.4rem;width:2.4rem}
+.logo-lg{height:6.5rem;width:6.5rem}
+.logo-ph{
+  display:grid;place-items:center;border-radius:50%;
+  border:2px dashed var(--blue);color:var(--blue);background:var(--blue-l);
+  font-weight:800;letter-spacing:.02em;
+}
+.logo-ph.sm{height:2.4rem;width:2.4rem;font-size:.55rem}
+.logo-ph.lg{height:6.5rem;width:6.5rem;font-size:1rem}
+
+/* ---------- หน้าแรก / ปิด ---------- */
+.cover,.closing{background:var(--white);overflow:hidden;padding:2rem}
+.closing{background:linear-gradient(160deg,var(--navy-d),var(--navy) 60%,var(--blue))}
+.closing .logo-ph{background:rgba(255,255,255,.12);border-color:#fff;color:#fff}
+.closing h1,.closing h2{color:#fff}
+.closing h2{opacity:.85}
+.bg-stack{position:absolute;inset:0}
+.bg-stack .bg{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  opacity:0;transition:opacity 2s ease;transform:scale(1.04);
+}
+.bg-stack .bg.on{opacity:.34;animation:kb 14s ease-out forwards}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.14)}}
+.bg-veil{position:absolute;inset:0;background:
+  radial-gradient(ellipse at center,rgba(255,255,255,.82) 25%,rgba(255,255,255,.55) 100%)}
+.cover-inner{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.35rem;max-width:56rem}
+.cover-inner .logo{margin-bottom:.4rem}
+.cover .eyebrow{font-size:1.15rem;margin:0}
+.cover h1,.closing h1{font-size:3.2rem;font-weight:800;color:var(--navy);line-height:1.2}
+.closing h1{font-size:3.4rem;color:#fff}
+.cover h2,.closing h2{font-size:1.7rem;font-weight:600;color:var(--blue)}
+.closing h2{color:#fff}
+.cover .when{font-size:1.3rem;font-weight:600;color:var(--navy);margin-top:.5rem}
+.notice{
+  margin-top:1.2rem;display:flex;gap:1.1rem;align-items:center;text-align:left;
+  background:var(--white);border:2px solid var(--blue);border-left-width:.5rem;
+  padding:1rem 1.6rem;border-radius:.7rem;box-shadow:0 .5rem 1.6rem rgba(11,42,91,.12);
+}
+.notice-icon{width:3rem;height:3rem;border-radius:50%;background:var(--navy);display:grid;place-items:center;flex:none}
+.notice-icon svg{width:1.7rem;fill:#fff}
+.notice-h{font-weight:800;font-size:1.35rem;color:var(--navy)}
+.notice-b{font-size:1.1rem;color:var(--navy-d)}
+.notice-b strong{color:var(--blue)}
+.notice-e{font-size:.95rem;color:var(--gray);margin-top:.15rem}
+.meet{margin-top:1rem;font-size:1.1rem;color:var(--gray);font-weight:500}
+.code{display:inline-block;margin-left:.4rem;padding:.05rem .8rem;border-radius:.4rem;background:var(--navy);color:#fff;font-weight:800;letter-spacing:.12em}
+.qa{margin-top:1.4rem;padding:.55rem 2rem;border:2px solid #fff;border-radius:3rem;color:#fff;font-weight:700;font-size:1.3rem}
+.teachers{font-size:1.05rem;color:var(--gray)}
+.closing .teachers{color:#fff;opacity:.85;margin-top:1.4rem}
+.teachers .dot{margin:0 .5rem;color:var(--blue)}
+
+/* ---------- วาระ ---------- */
+.agenda-list{list-style:none;display:grid;gap:.8rem;margin:1.4rem 0 1.8rem}
+.agenda-list li{display:flex;align-items:center;gap:1.3rem;background:var(--gray-l);padding:1rem 1.5rem;border-radius:.7rem;border-left:.4rem solid var(--blue)}
+.agenda-list .no{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.3rem;flex:none}
+.agenda-list .tx{font-size:1.6rem;font-weight:600;color:var(--navy)}
+.teachers .t-label{display:inline-block;background:var(--navy);color:#fff;padding:.1rem .8rem;border-radius:.3rem;font-weight:700;margin-right:.8rem;font-size:.95rem}
+.teachers .t-name{font-weight:600;color:var(--navy);font-size:1.15rem}
+
+/* ---------- ภาพ ---------- */
+.photos{display:grid;gap:1.2rem}
+.photos.three{grid-template-columns:repeat(3,1fr)}
+figure{display:flex;flex-direction:column;gap:.6rem}
+.ph{
+  aspect-ratio:4/3;border-radius:.6rem;background:var(--gray-l) center/cover no-repeat;
+  border:1px solid var(--line);position:relative;overflow:hidden;box-shadow:0 .3rem 1rem rgba(11,42,91,.1);
+}
+.ph.empty{border:2px dashed #aab6cc;box-shadow:none;display:grid;place-items:center;text-align:center;color:#8794ad;font-size:.75rem;padding:.5rem}
+.ph.empty::before{content:"วางรูปที่\A" attr(data-src);white-space:pre-wrap}
+figcaption{text-align:center;font-weight:600;font-size:1.1rem;color:var(--navy)}
+.photos.small .ph{aspect-ratio:16/10}
+.rowlabel{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.15rem;color:var(--navy);margin:.8rem 0 .5rem}
+.rowlabel span{width:1.7rem;height:1.7rem;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:.95rem}
+.result{margin-top:1.3rem;font-size:1.2rem;font-weight:600;color:var(--navy);text-align:center}
+.check{color:var(--ok);font-weight:800;margin-right:.3rem}
+
+/* ---------- วินัย ---------- */
+.good{display:flex;align-items:center;gap:1.2rem;background:#E9F5EF;border:1px solid #B9DEC9;border-left:.5rem solid var(--ok);padding:1.2rem 1.6rem;border-radius:.7rem;margin:1.2rem 0 1.6rem}
+.good svg{width:2.6rem;height:2.6rem;fill:var(--ok);flex:none}
+.good p{font-size:1.55rem;font-weight:700;color:#14573C}
+.sub{font-weight:700;color:var(--gray);font-size:1.15rem;margin-bottom:.7rem}
+.cards{display:grid;gap:1.1rem}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--gray-l);border:1px solid var(--line);border-radius:.7rem;padding:1.4rem 1rem;text-align:center}
+.card svg{width:2.6rem;height:2.6rem;fill:var(--blue);margin-bottom:.5rem}
+.card h3{font-size:1.3rem;color:var(--navy);font-weight:700;line-height:1.3}
+.card small{font-size:1rem;font-weight:500;color:var(--gray)}
+
+/* ---------- ปฏิทิน ---------- */
+.cal{list-style:none;display:grid;gap:.7rem;margin-top:1.2rem}
+.cal li{display:flex;align-items:center;gap:1.2rem;border:1px solid var(--line);border-radius:.7rem;padding:.6rem 1.2rem .6rem .6rem;background:#fff}
+.cal li:nth-child(odd){background:var(--gray-l)}
+.date{width:5.2rem;flex:none;text-align:center;background:var(--navy);color:#fff;border-radius:.5rem;padding:.35rem 0}
+.date b{display:block;font-size:2rem;line-height:1.05}
+.date span{font-size:.8rem;opacity:.85}
+.cal p{font-size:1.3rem;font-weight:600;color:var(--navy);line-height:1.3}
+.cal small{font-weight:500;color:var(--gray);font-size:1rem}
+
+/* ---------- ขั้นตอนคะแนน ---------- */
+.steps{list-style:none;display:grid;gap:.9rem;margin-bottom:1.4rem}
+.steps li{display:flex;align-items:center;gap:1.3rem;background:var(--gray-l);border-radius:.7rem;padding:1rem 1.5rem;border-left:.4rem solid var(--blue)}
+.steps .n{width:3rem;height:3rem;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.5rem;flex:none}
+.steps h3{font-size:1.45rem;color:var(--navy)}
+.steps p{font-size:1.15rem;color:var(--gray)}
+.steps b{color:var(--navy)}
+.line-box{display:inline-flex;align-items:center;gap:.9rem;border:2px solid var(--navy);border-radius:.6rem;padding:.5rem 1.2rem;font-weight:700;font-size:1.3rem;color:var(--navy)}
+.line-box.hidden{display:none}
+.line-tag{background:#06C755;color:#fff;border-radius:.3rem;padding:0 .6rem;font-size:1rem;letter-spacing:.05em}
+
+/* ---------- ควบคุม ---------- */
+.controls{
+  position:fixed;left:50%;bottom:.8rem;transform:translateX(-50%);z-index:30;
+  display:flex;align-items:center;gap:.7rem;padding:.3rem .8rem;border-radius:3rem;
+  background:rgba(7,28,63,.88);color:#fff;backdrop-filter:blur(4px);
+  opacity:.25;transition:opacity .25s;
+}
+.controls:hover,.controls:focus-within,body.touch .controls{opacity:1}
+.controls button{background:none;border:0;color:#fff;font-size:1.5rem;width:2rem;height:2rem;border-radius:50%;line-height:1}
+.controls button:hover{background:rgba(255,255,255,.18)}
+.dots{display:flex;gap:.4rem}
+.dots i{width:.55rem;height:.55rem;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer;transition:.2s}
+.dots i.on{background:#fff;transform:scale(1.25)}
+.count{font-size:.8rem;opacity:.8;min-width:2.6rem;text-align:center}
+.progress{position:fixed;left:0;right:0;bottom:0;height:.25rem;background:transparent;z-index:31}
+.progress i{display:block;height:100%;width:0;background:var(--blue);transition:width .4s}
+
+/* ---------- มือถือ/แนวตั้ง ---------- */
+@media (max-width:820px){
+  .slide{padding:4.4rem 1.2rem 4rem;align-items:flex-start;overflow-y:auto}
+  .brand{padding:0 1rem}
+  .brand span{font-size:.75rem}
+  .title{font-size:1.9rem}
+  .cover h1,.closing h1{font-size:2rem}
+  .cover h2,.closing h2{font-size:1.2rem}
+  .photos.three,.cards.three{grid-template-columns:1fr}
+  .photos.small{grid-template-columns:repeat(3,1fr);gap:.5rem}
+  .notice{flex-direction:column;text-align:center;padding:1rem}
+  .cover{align-items:center}
+  .agenda-list .tx{font-size:1.2rem}
+}
+@media print{.controls,.progress{display:none}}
